@@ -26,6 +26,8 @@ static crispy_t crispy_s = {
 	.extautomap = 1,
 	.gamma = 9,  // default level is "OFF" for intermediate gamma levels
 	.hires = 1,
+	.input = INPUT_GAMEPAD_KBD, // [cronopio] gamepad + keyboard by default
+
 	.soundfix = 1,
 #ifdef CRISPY_TRUECOLOR
 	.smoothlight = 1,

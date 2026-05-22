@@ -37,6 +37,7 @@ extern multiitem_t multiitem_freeaim[NUM_FREEAIMS];
 extern multiitem_t multiitem_demotimer[NUM_DEMOTIMERS];
 extern multiitem_t multiitem_demotimerdir[];
 extern multiitem_t multiitem_freelook[NUM_FREELOOKS];
+extern multiitem_t multiitem_input[NUM_INPUTS]; // [cronopio]
 extern multiitem_t multiitem_jump[NUM_JUMPS];
 extern multiitem_t multiitem_sndchannels[4];
 extern multiitem_t multiitem_secretmessage[NUM_SECRETMESSAGE];
@@ -67,6 +68,7 @@ extern void M_CrispyToggleFreelook(int choice);
 extern void M_CrispyToggleFullsounds(int choice);
 extern void M_CrispyToggleFpsLimit(int choice);
 extern void M_CrispyToggleHires(int choice);
+extern void M_CrispyToggleInput(int choice); // [cronopio]
 extern void M_CrispyToggleJumping(int choice);
 extern void M_CrispyToggleLeveltime(int choice);
 extern void M_CrispyToggleMouseLook(int choice);

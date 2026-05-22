@@ -71,6 +71,7 @@ typedef struct
 	int freelook_hh;
 	int gamma;
 	int hires;
+	int input; // [cronopio] input device: 0 = gamepad, 1 = gamepad + keyboard
 	int jump;
 	int leveltime;
 	int mouselook;
@@ -256,6 +257,14 @@ enum
     JUMP_LOW,
     JUMP_HIGH,
     NUM_JUMPS
+};
+
+// [cronopio] input device selector (Crispness menu)
+enum
+{
+    INPUT_GAMEPAD,        // gamepad only
+    INPUT_GAMEPAD_KBD,    // gamepad + keyboard
+    NUM_INPUTS
 };
 
 enum
