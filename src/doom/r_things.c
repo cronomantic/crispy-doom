@@ -411,8 +411,6 @@ fixed_t		sprtopscreen; // [cronopio] i64 -> i32
 
 void R_DrawMaskedColumn (column_t* column)
 {
-    fixed_t	topscreen; // [cronopio] i64 -> i32
-    fixed_t 	bottomscreen; // [cronopio] i64 -> i32
     fixed_t	basetexturemid;
     int		top = -1;
 	
@@ -430,13 +428,13 @@ void R_DrawMaskedColumn (column_t* column)
 	{
 		top = column->topdelta;
 	}
-	// calculate unclipped screen coordinates
-	//  for post
-	topscreen = sprtopscreen + spryscale*top;
-	bottomscreen = topscreen + spryscale*column->length;
-
-	dc_yl = (int)((topscreen+FRACUNIT-1)>>FRACBITS); // [crispy] WiggleFix
-	dc_yh = (int)((bottomscreen-1)>>FRACBITS); // [crispy] WiggleFix
+	// calculate unclipped screen coordinates for post
+	// [cronopio] vanilla uses int64 here: the full product spryscale*top
+	// (no >>16) overflows 32 bits for close/tall sprites, which truncated
+	// dc_yl/dc_yh and made sprites clip wrong / show through the floor.
+	// CVM_SprClip does ((int64)sprtopscreen + (int64)spryscale*delta + add)>>16.
+	dc_yl = CVM_SprClip(sprtopscreen, spryscale, top, FRACUNIT-1); // WiggleFix
+	dc_yh = CVM_SprClip(sprtopscreen, spryscale, top + column->length, -1);
 		
 	if (dc_yh >= mfloorclip[dc_x])
 	    dc_yh = mfloorclip[dc_x]-1;
@@ -1312,10 +1310,10 @@ void R_DrawSprite (vissprite_t* spr)
 		 && !R_PointOnSegSide (spr->gx, spr->gy, ds->curline) ) )
 	{
 	    // masked mid texture?
-	    if (ds->maskedtexturecol)	
+	    if (ds->maskedtexturecol)
 		R_RenderMaskedSegRange (ds, r1, r2);
 	    // seg is behind sprite
-	    continue;			
+	    continue;
 	}
 
 	
