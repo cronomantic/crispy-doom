@@ -34,6 +34,8 @@ typedef int fixed_t;
 
 // [cronopio] (int64)(a*b - c*d)/divisor without i64 (impl in m_fixed_cvm.c).
 int CVM_CrossDiv(int a, int b, int c, int d, int divisor);
+// [cronopio] (int64)(a*b + c*d)/divisor without i64 (impl in m_fixed_cvm.c).
+int CVM_DotDiv(int a, int b, int c, int d, int divisor);
 // [cronopio] (int64)(a1*b1 + a2*b2 + a3*b3)/s without i64.
 int CVM_ProjDiv(int a1, int b1, int a2, int b2, int a3, int b3, int s);
 

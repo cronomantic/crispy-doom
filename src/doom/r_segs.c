@@ -579,14 +579,17 @@ R_StoreWallRange
     // [crispy] fix long wall wobble
     // thank you very much Linguica, e6y and kb1
     // http://www.doomworld.com/vb/post/1340718
-    // shift right to avoid possibility of int64 overflow in rw_distance calculation
-    // [cronopio] operands are pre-halved (>>1) to bound the cross product;
-    // CVM_CrossDiv computes (int64)(dy*dx1 - dx*dy1)/len without i64 SSA.
-    dx = (curline->v2->r_x - curline->v1->r_x) >> 1;
-    dy = (curline->v2->r_y - curline->v1->r_y) >> 1;
-    dx1 = (viewx - curline->v1->r_x) >> 1;
-    dy1 = (viewy - curline->v1->r_y) >> 1;
-    dist = CVM_CrossDiv(dy, dx1, dx, dy1, (int)len) << 1;
+    // [crispy] fix long wall wobble: rw_distance = (int64)(dy*dx1 - dx*dy1)/len.
+    // [cronopio] CVM_CrossDiv forms the full 64-bit cross product internally
+    // (MULH), so pass the operands UNSCALED — matching vanilla exactly. (The
+    // earlier >>1-on-each-operand + <<1 halved the result and, worse, the
+    // per-operand truncation drifted with viewx/viewy, so wall textures
+    // "swam" as the player moved.)
+    dx  = curline->v2->r_x - curline->v1->r_x;
+    dy  = curline->v2->r_y - curline->v1->r_y;
+    dx1 = viewx - curline->v1->r_x;
+    dy1 = viewy - curline->v1->r_y;
+    dist = CVM_CrossDiv(dy, dx1, dx, dy1, (int)len);
     rw_distance = (fixed_t)dist;
 		
 	
@@ -817,8 +820,13 @@ R_StoreWallRange
     if (segtextured)
     {
 	
-	// [crispy] fix long wall wobble
-	rw_offset = (fixed_t)(((dx*dx1 + dy*dy1) / len) << 1);
+	// [crispy] fix long wall wobble: rw_offset = (int64)(dx*dx1 + dy*dy1)/len.
+	// [cronopio] CVM_DotDiv forms the 64-bit dot product internally, so the
+	// operands stay UNSCALED (matching vanilla). The earlier 32-bit
+	// `(dx*dx1+dy*dy1)` overflowed with unscaled operands; with the >>1-scaled
+	// operands it instead halved the offset and drifted with viewx/viewy,
+	// which slid the wall texture as the player moved.
+	rw_offset = (fixed_t)CVM_DotDiv(dx, dx1, dy, dy1, (int)len);
 	rw_offset += sidedef->textureoffset + curline->offset;
 	rw_centerangle = ANG90 + viewangle - rw_normalangle;
 	
