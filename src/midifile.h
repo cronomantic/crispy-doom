@@ -18,6 +18,8 @@
 #ifndef MIDIFILE_H
 #define MIDIFILE_H
 
+#include <stddef.h>   // [cronopio] size_t for MIDI_LoadMem
+
 typedef struct midi_file_s midi_file_t;
 typedef struct midi_track_iter_s midi_track_iter_t;
 
@@ -184,9 +186,10 @@ typedef struct
     } data;
 } midi_event_t;
 
-// Load a MIDI file.
+// [cronopio] Load a MIDI image from a memory buffer (no filesystem in the
+// cart). The file-based MIDI_LoadFile was replaced by this.
 
-midi_file_t *MIDI_LoadFile(char *filename);
+midi_file_t *MIDI_LoadMem(void *buf, size_t buflen);
 
 // Free a MIDI file.
 
