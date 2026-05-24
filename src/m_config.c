@@ -2493,14 +2493,6 @@ static default_t extra_defaults_list[] =
     //!
     // @game doom
     //
-    // [cronopio] Input device: 0 = gamepad only, 1 = gamepad + keyboard.
-    //
-
-    CONFIG_VARIABLE_INT(crispy_input),
-
-    //!
-    // @game doom
-    //
     // Enable jumping.
     //
 

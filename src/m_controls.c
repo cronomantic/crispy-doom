@@ -159,8 +159,10 @@ int key_weapon5 = '5';
 int key_weapon6 = '6';
 int key_weapon7 = '7';
 int key_weapon8 = '8';
-int key_prevweapon = 0;
-int key_nextweapon = 0;
+// [cronopio] bound by default so the 12-button pad's X/Y can cycle weapons
+// (the cart posts these keycodes; there is no raw keyboard on the console).
+int key_prevweapon = '[';
+int key_nextweapon = ']';
 
 // Map control keys:
 
@@ -219,7 +221,10 @@ int key_menu_reloadlevel = 0; // [crispy]
 int joybfire = 0;
 int joybstrafe = 1;
 int joybuse = 3;
-int joybspeed = 2;
+// [cronopio] 29 (>= MAX_JOY_BUTTONS) is the "always run" sentinel: autorun is
+// ON by default on the console. The L+R pad chord posts key_toggleautorun
+// (CAPSLOCK) to flip it (g_game.c swaps it with the saved walk value).
+int joybspeed = 29;
 
 int joybstrafeleft = -1;
 int joybstraferight = -1;

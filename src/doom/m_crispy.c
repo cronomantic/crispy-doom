@@ -116,13 +116,6 @@ multiitem_t multiitem_jump[NUM_JUMPS] =
     {JUMP_HIGH, "high"},
 };
 
-// [cronopio] input device selector
-multiitem_t multiitem_input[NUM_INPUTS] =
-{
-    {INPUT_GAMEPAD,     "gamepad"},
-    {INPUT_GAMEPAD_KBD, "gamepad+kbd"},
-};
-
 multiitem_t multiitem_secretmessage[NUM_SECRETMESSAGE] =
 {
     {SECRETMESSAGE_OFF, "off"},
@@ -440,12 +433,6 @@ void M_CrispyToggleHires(int choice)
     choice = 0;
 
     crispy->post_rendering_hook = M_CrispyToggleHiresHook;
-}
-
-// [cronopio] cycle the input device (gamepad / gamepad+keyboard)
-void M_CrispyToggleInput(int choice)
-{
-    ChangeSettingEnum(&crispy->input, choice, NUM_INPUTS);
 }
 
 void M_CrispyToggleJumping(int choice)

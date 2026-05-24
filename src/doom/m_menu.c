@@ -583,7 +583,6 @@ enum
     crispness_pitch,
     crispness_neghealth,
     crispness_defaultskill,
-    crispness_input, // [cronopio]
     crispness_sep_tactical_,
 
     crispness_sep_crosshair,
@@ -608,7 +607,6 @@ static menuitem_t Crispness3Menu[]=
     {3,"",	M_CrispyTogglePitch,'w'},
     {3,"",	M_CrispyToggleNeghealth,'n'},
     {3,"",	M_CrispyToggleDefaultSkill,'d'},
-    {3,"",	M_CrispyToggleInput,'i'}, // [cronopio]
     {-1,"",0,'\0'},
     {-1,"",0,'\0'},
     {3,"",	M_CrispyToggleCrosshair,'d'},
@@ -1631,7 +1629,6 @@ static CRON_NOINLINE void M_DrawCrispness3(void)
     M_DrawCrispnessItem(crispness_pitch, "Weapon Recoil Pitch", crispy->pitch, true);
     M_DrawCrispnessItem(crispness_neghealth, "Negative Player Health", crispy->neghealth, true);
     M_DrawCrispnessMultiItem(crispness_defaultskill, "Default Difficulty", multiitem_difficulties, crispy->defaultskill, true);
-    M_DrawCrispnessMultiItem(crispness_input, "Input Device", multiitem_input, crispy->input, true); // [cronopio]
 
     M_DrawCrispnessSeparator(crispness_sep_crosshair, "Crosshair");
 
